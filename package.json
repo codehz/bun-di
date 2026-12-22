@@ -16,6 +16,9 @@
     "bun",
     "dependency injection"
   ],
+  "scripts": {
+    "build": "bun build --dts --outdir=dist index.ts --library"
+  },
   "devDependencies": {
     "@abraham/reflection": "^0.14.0",
     "@types/bun": "^1.5.0"
