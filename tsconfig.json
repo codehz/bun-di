@@ -27,7 +27,9 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
 
-    "stripInternal": true
+    "stripInternal": true,
+
+    "types": ["bun", "@abraham/reflection"]
   },
   "exclude": ["dist"]
 }

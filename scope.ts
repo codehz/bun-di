@@ -42,7 +42,7 @@ async function dispose(obj: any) {
 export class Scope {
   constructor(
     public container: Container,
-    public parent?: Scope
+    public parent?: Scope,
   ) {}
   #defines = new Map<ClassOrToken, Promise<any>>();
   #singletons = new Map<ClassOrToken, Promise<any>>();
@@ -57,7 +57,7 @@ export class Scope {
     target: Class<T>,
     lifetime: Lifetime,
     tag: LinkTag,
-    parent: ParentMetadata | undefined
+    parent: ParentMetadata | undefined,
   ): Promise<T> {
     const params = getDependencies(target);
     const instance = new (target as any)(
@@ -83,8 +83,8 @@ export class Scope {
                 },
               });
           }
-        })
-      ))
+        }),
+      )),
     );
     if (AsyncInitializer in instance) {
       await instance[AsyncInitializer]();
@@ -94,7 +94,7 @@ export class Scope {
 
   async resolve<T>(
     target: ClassOrToken<T>,
-    options: ScopeResolveOptions = {}
+    options: ScopeResolveOptions = {},
   ): Promise<T> {
     switch (target) {
       case this.constructor:

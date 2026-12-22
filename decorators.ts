@@ -28,7 +28,7 @@ export function inject<T>(value: Token<T>, hint?: any): ParameterDecorator {
   return (
     target: Object,
     _key: string | symbol | undefined,
-    parameterIndex: number
+    parameterIndex: number,
   ) => {
     addOverride(target as Class, parameterIndex, value);
     if (hint) addHint(target as Class, parameterIndex, hint);
@@ -39,7 +39,7 @@ export function hint(hint?: any): ParameterDecorator {
   return (
     target: Object,
     _key: string | symbol | undefined,
-    parameterIndex: number
+    parameterIndex: number,
   ) => {
     addHint(target as Class, parameterIndex, hint);
   };

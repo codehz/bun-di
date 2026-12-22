@@ -43,7 +43,7 @@ export function getDependencies(input: Class): ClassOrToken[] {
 export function generateGraph(
   target: Class,
   result = new Set<string>(),
-  visited = new Set<Class>()
+  visited = new Set<Class>(),
 ): string[] {
   if (visited.has(target)) return [];
   visited.add(target);
@@ -51,7 +51,7 @@ export function generateGraph(
     const params = getDependencies(target);
     for (const param of params) {
       result.add(
-        `${JSON.stringify(target.name)} -> ${JSON.stringify(param.name)}`
+        `${JSON.stringify(target.name)} -> ${JSON.stringify(param.name)}`,
       );
       if (typeof param === "function") {
         generateGraph(param, result, visited);

@@ -40,7 +40,7 @@ class Logger {
 class Refcounted {
   constructor(
     @inject(INPUT) public value: string,
-    private logger: Logger
+    private logger: Logger,
   ) {}
   id = crypto.randomUUID();
   async [AsyncInitializer]() {
@@ -57,7 +57,7 @@ class Refcounted {
 class Injectable {
   constructor(
     @inject(INPUT) public value: string,
-    private logger: Logger
+    private logger: Logger,
   ) {}
   id = crypto.randomUUID();
   async [AsyncInitializer]() {
@@ -77,7 +77,7 @@ class Test {
     public injectable: Injectable,
     @inject(TEST) public value: string,
     public scope: MyScope,
-    @hint("root") private logger: Logger
+    @hint("root") private logger: Logger,
   ) {}
   async [AsyncInitializer]() {
     await Bun.sleep(100);
