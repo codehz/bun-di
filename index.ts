@@ -1,4 +1,4 @@
-import type {} from "./metadata";
+import "@abraham/reflection";
 
 export * from "./container";
 export * from "./decorators";
