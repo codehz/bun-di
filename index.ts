@@ -1,4 +1,4 @@
-/// <reference types="@abraham/reflection" />
+import type {} from "./metadata";
 
 export * from "./container";
 export * from "./decorators";

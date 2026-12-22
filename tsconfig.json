@@ -29,7 +29,7 @@
 
     "stripInternal": true,
 
-    "types": ["bun", "@abraham/reflection"]
+    "types": ["bun"]
   },
   "exclude": ["dist"]
 }
