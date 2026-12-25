@@ -1,6 +1,6 @@
 {
   "name": "@codehz/di",
-  "module": "index.ts",
+  "module": "src/index.ts",
   "type": "module",
   "description": "A simple dependency injection library designed for Typescript user",
   "repository": {
@@ -17,7 +17,8 @@
     "dependency injection"
   ],
   "scripts": {
-    "build": "bun build --dts --outdir=dist index.ts --library"
+    "build": "bun build --dts --outdir=dist src/index.ts --library",
+    "test": "bun run tests/integration.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0"

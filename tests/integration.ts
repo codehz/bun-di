@@ -11,7 +11,7 @@ import {
   injectable,
   refcounted,
   singleton,
-} from ".";
+} from "../src";
 
 const INPUT = new Token<string>("input");
 const TEST = new Token<string>("test", "default");
